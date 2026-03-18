@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Небоскреб</title>
+    <style>
+        .building {
+            background: linear-gradient(90deg, #4a4a4a, #8a8a8a);
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+            margin: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .floor {
+            border-bottom: 2px solid #ffd700;
+            padding: 5px;
+            margin: 2px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .info {
+            background: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="buildingContainer"></div>
+
+    <script>
+        //1: Фундамент 
+        var buildingName = "Башня Кода";
+        let floors = 0;
+        const constructionYear = 2024;
+        
+        // Мои переменные
+        let buildingHeight = 150; // высота в метрах
+        let wallMaterial = "кирпич";
+        let hasParking = true;
+
+        //2: Типы данных
+        console.log(typeof buildingName);   // string
+        console.log(typeof floors);         // number
+        console.log(typeof constructionYear); // number
+        console.log(typeof buildingHeight); // number
+        console.log(typeof wallMaterial);   // string
+        console.log(typeof hasParking);     // boolean
+
+        // Объект с материалами
+        let buildingMaterials = {
+            brick: 500,        // тысяч штук
+            concrete: 3000,     // кубометры
+            glass: 1500,        // кв. метры
+            hasLights: true     // подсветка
+        };
+
+        // 3: Работа с пользователем
+        floors = prompt("Сколько этажей будет в вашем небоскрёбе?", 10);
+        floors = Number(floors); // преобразуем в число
+        
+        let complexName = prompt("Название жилого комплекса?", "Солнечный");
+        let apartmentsPerFloor = prompt("Количество квартир на этаже?", 4);
+        apartmentsPerFloor = Number(apartmentsPerFloor);
+        
+        let finishYear = prompt("Год окончания строительства?", 2025);
+        finishYear = Number(finishYear);
+        
+        let hasFitness = prompt("Будет ли фитнес-центр? (да/нет)", "да");
+        
+        console.log("Вы выбрали " + floors + " этажей!");
+
+        // 4: Шаблонные строки
+        const buildingDescription = `
+        ОТЧЁТ О СТРОИТЕЛЬСТВЕ
+        Название: ${buildingName}
+        Комплекс: ${complexName}
+        Этажей: ${floors}
+        Высота: ${buildingHeight} м
+        Материал стен: ${wallMaterial}
+        Квартир на этаже: ${apartmentsPerFloor}
+        Год постройки: ${constructionYear}
+        Финальный год: ${finishYear}
+        Парковка: ${hasParking ? "✅ есть" : "❌ нет"}
+        Фитнес-центр: ${hasFitness === "да" ? "✅ есть" : "❌ нет"}
+        `;
+        
+        console.log(buildingDescription);
+
+        // 5: Магические преобразования
+        console.log("В здании " + floors + " этажей");
+        
+        // Превращаем число в строку разными способами
+        let floorsString1 = String(floors);
+        let floorsString2 = floors + "";
+        let floorsString3 = floors.toString();
+        
+        console.log("Способы преобразования в строку:", floorsString1, floorsString2, floorsString3);
+        
+        // Превращаем строку в число
+        let year = "2024";
+        let yearNumber1 = Number(year);
+        let yearNumber2 = +year;
+        let yearNumber3 = parseInt(year);
+        
+        console.log("Способы преобразования в число:", yearNumber1, yearNumber2, yearNumber3);
+        
+        // 5.2 (объяснения в консоли)
+        console.log("'5' + 3 =", "5" + 3, "— потому что это сложение строк (конкатенация)");
+        console.log("'5' - 3 =", "5" - 3, "— потому что минус работает только с числами, JS преобразует строку в число");
+        console.log("'5' * '3' =", "5" * "3", "— умножение тоже работает с числами, строки преобразуются");
+        console.log("'пять' * 2 =", "пять" * 2, "— 'пять' нельзя преобразовать в число, поэтому NaN");
+
+        // ЭТАП 6: Интерактивная витрина
+        function buildVisualization() {
+            let container = document.getElementById("buildingContainer");
+            
+            // Информационная панель
+            let infoBlock = `
+                <div class="info">
+                    <h2>🏢 ${complexName}</h2>
+                    <p>📏 Высота: ${buildingHeight} м</p>
+                    <p>🧱 Материал: ${wallMaterial}</p>
+                    <p>🏠 Квартир на этаже: ${apartmentsPerFloor}</p>
+                    <p>🚗 Парковка: ${hasParking ? "есть" : "нет"}</p>
+                    <p>💪 Фитнес: ${hasFitness === "да" ? "есть" : "нет"}</p>
+                    <p>📅 Год сдачи: ${finishYear}</p>
+                </div>
+            `;
+            
+            // Рисуем этажи
+            let floorsHtml = '<div class="building">';
+            for (let i = floors; i >= 1; i--) {
+                if (i % 2 === 0) {
+                    floorsHtml += `<div class="floor">🏢 Этаж ${i} (есть окна)</div>`;
+                } else {
+                    floorsHtml += `<div class="floor">🚪 Этаж ${i} (есть дверь)</div>`;
+                }
+            }
+            floorsHtml += '</div>';
+            
+            container.innerHTML = infoBlock + floorsHtml;
+        }
+        
+        // Запускаем визуализацию
+        buildVisualization();
+        
+    </script>
+</body>
+</html>
